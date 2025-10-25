@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Kyros Pixel Theme - Dark Purple Base */
+    --background: 251 15% 8%;
+    --foreground: 279 100% 95%;
+
+    --card: 251 25% 12%;
+    --card-foreground: 279 100% 95%;
+
+    --popover: 251 25% 12%;
+    --popover-foreground: 279 100% 95%;
+
+    /* Retro Gaming Purple Primary */
+    --primary: 267 85% 60%;
+    --primary-foreground: 279 100% 95%;
+    --primary-glow: 267 85% 70%;
+
+    /* Pink Secondary */
+    --secondary: 320 100% 70%;
+    --secondary-foreground: 251 15% 8%;
+
+    /* Cyan Accent */
+    --accent: 185 100% 60%;
+    --accent-foreground: 251 15% 8%;
+
+    --muted: 251 25% 15%;
+    --muted-foreground: 279 50% 70%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 279 100% 95%;
+
+    --border: 251 25% 20%;
+    --input: 251 25% 15%;
+    --ring: 267 85% 60%;
+
+    --radius: 0.5rem;
+
+    /* Kyros Gaming Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)), hsl(251 25% 15%));
+
+    /* Pixel Shadows */
+    --shadow-pixel: 0 4px 0 hsl(var(--primary));
+    --shadow-glow: 0 0 20px hsl(var(--primary-glow) / 0.5);
+    --shadow-card: 0 8px 32px hsl(251 50% 5% / 0.5);
+
+    /* Animations */
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .light {
+    /* Light mode for Kyros - Soft pastels */
+    --background: 279 100% 98%;
+    --foreground: 251 50% 15%;
+
+    --card: 279 100% 96%;
+    --card-foreground: 251 50% 15%;
+
+    --popover: 279 100% 96%;
+    --popover-foreground: 251 50% 15%;
+
+    --primary: 267 85% 60%;
+    --primary-foreground: 279 100% 98%;
+    --primary-glow: 267 85% 70%;
+
+    --secondary: 320 100% 85%;
+    --secondary-foreground: 251 50% 15%;
+
+    --accent: 185 100% 80%;
+    --accent-foreground: 251 50% 15%;
+
+    --muted: 279 50% 92%;
+    --muted-foreground: 251 30% 40%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 279 100% 98%;
+
+    --border: 279 50% 88%;
+    --input: 279 50% 90%;
+    --ring: 267 85% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(251 20% 10%));
+    min-height: 100vh;
+  }
+
+  .pixel-font {
+    font-family: 'Press Start 2P', monospace;
+  }
+
+  .retro-font {
+    font-family: 'VT323', monospace;
+  }
+}
+
+@layer components {
+  /* Pixel Button Styles */
+  .btn-pixel {
+    @apply relative overflow-hidden transition-all duration-200;
+    box-shadow: var(--shadow-pixel);
+    border: 2px solid hsl(var(--primary));
+    background: var(--gradient-primary);
+  }
+
+  .btn-pixel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 hsl(var(--primary)), var(--shadow-glow);
+  }
+
+  .btn-pixel:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 hsl(var(--primary));
+  }
+
+  /* Card Styles */
+  .card-pixel {
+    background: var(--gradient-card);
+    border: 2px solid hsl(var(--border));
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Animated stars background */
+  .stars-bg {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, hsl(var(--primary-glow)), transparent),
+      radial-gradient(2px 2px at 40px 70px, hsl(var(--accent)), transparent),
+      radial-gradient(1px 1px at 90px 40px, hsl(var(--secondary)), transparent),
+      radial-gradient(1px 1px at 130px 80px, hsl(var(--primary-glow)), transparent),
+      radial-gradient(2px 2px at 160px 30px, hsl(var(--accent)), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 20s linear infinite;
+  }
+
+  @keyframes twinkle {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: -200px 0;
+    }
+  }
+
+  /* XP Bar */
+  .xp-bar {
+    background: hsl(var(--muted));
+    border: 2px solid hsl(var(--border));
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    background: var(--gradient-primary);
+    transition: width 0.5s ease-out;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+}
