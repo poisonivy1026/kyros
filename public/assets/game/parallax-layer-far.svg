@@ -1,0 +1,11 @@
+<svg width="960" height="360" viewBox="0 0 960 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="farGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="360" fill="url(#farGradient)" />
+  <path d="M0 280 L120 240 L240 260 L360 210 L480 240 L600 200 L720 240 L840 210 L960 250 V360 H0 Z" fill="#111827" opacity="0.85" />
+  <path d="M0 300 L150 250 L280 270 L420 230 L560 250 L700 220 L850 250 L960 230 V360 H0 Z" fill="#1f2937" opacity="0.9" />
+</svg>

@@ -1,0 +1,11 @@
+<svg width="960" height="360" viewBox="0 0 960 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="midGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="360" fill="url(#midGradient)" />
+  <path d="M0 260 L80 210 L180 240 L260 190 L360 220 L460 200 L560 230 L660 210 L760 240 L860 220 L960 250 V360 H0 Z" fill="#312e81" opacity="0.95" />
+  <path d="M0 300 L120 250 L240 280 L360 240 L480 270 L600 240 L720 270 L840 250 L960 290 V360 H0 Z" fill="#4338ca" opacity="0.8" />
+</svg>
